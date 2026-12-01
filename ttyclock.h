@@ -34,6 +34,8 @@
 #ifndef TTYCLOCK_H_INCLUDED
 #define TTYCLOCK_H_INCLUDED
 
+#define TTYNCVER "0.1"
+
 #include <assert.h>
 #include <errno.h>
 #include <getopt.h>

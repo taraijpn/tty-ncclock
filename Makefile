@@ -1,10 +1,10 @@
-#TTY-Clock MakeFile
+#TTY-NCClock MakeFile
 #Under BSD License
-#See clock.c for the license detail.
+#See LICENSE for the license detail.
 
 SRC = ttyclock.c ttyclock.h
 CC ?= gcc
-BIN ?= tty-clock
+BIN ?= tty-ncclock
 PREFIX ?= /usr/local
 INSTALLPATH ?= ${DESTDIR}${PREFIX}/bin
 MANPATH ?= ${DESTDIR}${PREFIX}/share/man/man1
@@ -26,7 +26,7 @@ else
 	LDFLAGS += $$(pkg-config --libs ncurses)
 endif
 
-tty-clock : ${SRC}
+${BIN} : ${SRC}
 
 	@echo "building ${SRC}"
 	${CC} ${CFLAGS} ${SRC} -o ${BIN} ${LDFLAGS}

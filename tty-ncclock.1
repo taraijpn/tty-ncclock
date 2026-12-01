@@ -1,22 +1,22 @@
 .\" This manpage was written by Carla Valenti <valenti.karla@gmail.com>
-.\" and Christian Giessen <cgie@informatik.uni-kiel.de> for tty-clock.
-.\" In details the command line options displayed by tty-clock -h as
+.\" and Christian Giessen <cgie@informatik.uni-kiel.de> for tty-ncclock.
+.\" In details the command line options displayed by tty-ncclock -h as
 .\" well as the keyboard commands.
-.TH "TTY-CLOCK" "1" "October 2013" "" "User Commands"
+.TH "TTY-NCCLOCK" "1" "December 2026" "" "User Commands"
 .SH "NAME"
 .LP
-tty\-clock \- a terminal digital clock
+tty\-ncclock \- a terminal digital clock
 .SH "SYNOPSIS"
 .LP
-\fBtty\-clock [\-iuvsScbtrahDBxn] [\-C [\fI0\-7\fB]] [\-f \fIformat\fB] [\-d \fIdelay\fB] [\-a \fInsdelay\fB] \fB[\-T \fItty\fB]\fR
+\fBtty\-ncclock [\-iuvsScbtrahDBxn] [\-C [\fI0\-7\fB]] [\-f \fIformat\fB] [\-d \fIdelay\fB] [\-a \fInsdelay\fB] \fB[\-T \fItty\fB]\fR
 .SH "DESCRIPTION"
 .LP
-\fItty\-clock\fR displays a simple digital clock on the terminal. Invoked without options
+\fItty\-ncclock\fR displays a simple digital clock on the terminal. Invoked without options
 it will display the clock on the upper left corner of the screen on the terminal it was
 executed from.
 .SH "COMMANDS"
 .LP
-\fItty\-clock\fR accepts a number of runtime keyboard commands, upper and lower case characters are
+\fItty\-ncclock\fR accepts a number of runtime keyboard commands, upper and lower case characters are
 treated identically.
 .TP
 K,J,H,L
@@ -54,7 +54,7 @@ Quit.
 Show seconds.
 .TP
 \fB\-S\fR
-Screensaver mode. tty\-clock terminates when any key is pressed.
+Screensaver mode. tty\-ncclock terminates when any key is pressed.
 .TP
 \fB\-x\fR
 Show box.
@@ -88,13 +88,13 @@ Set the date format as described in \fBstrftime(3)\fR.
 \fB\-n\fR
 Do not quit the program when the Q key is pressed (or when any
 key is pressed while in \fBScreensaver\fR mode). A signal must
-be sent to \fItty\-clock\fR in order to terminate its execution. (See \fBEXAMPLES\fR)
+be sent to \fItty\-ncclock\fR in order to terminate its execution. (See \fBEXAMPLES\fR)
 .TP
 \fB\-v\fR
-Show tty\-clock version.
+Show tty\-ncclock version.
 .TP
 \fB\-i\fR
-Show some info about tty\-clock.
+Show some info about tty\-ncclock.
 .TP
 \fB\-h\fR
 Show usage information.
@@ -113,13 +113,13 @@ Additional delay (in nanoseconds) between two redraws of the clock. Default 0ns.
 .SH "EXAMPLES"
 .LP
 To invoke
-.I tty\-clock
+.I tty\-ncclock
 in screensaver mode with the clock display set to rebound and the update
 delay set to 1/10th of a second (10 FPS):
 .IP
-$ tty\-clock \-Sra 100000000 \-d 0
+$ tty\-ncclock \-Sra 100000000 \-d 0
 .LP
-The following example arranges for \fItty\-clock\fR to be displayed
+The following example arranges for \fItty\-ncclock\fR to be displayed
 indefinitely on one of the Virtual Terminals on a Linux system
 at boot time using an
 .B inittab(5)
@@ -127,5 +127,5 @@ entry:
 .IP
 # /etc/inittab:
 .br
-9:2345:respawn:/usr/bin/tty\-clock \-c \-n \-T /dev/tty9
+9:2345:respawn:/usr/bin/tty\-ncclock \-c \-n \-T /dev/tty9
 .LP

@@ -1,5 +1,5 @@
 /*
- *      TTY-CLOCK Main file.
+ *      TTY-NCCLOCK Main file.
  *      Copyright © 2009-2018 tty-clock contributors
  *      Copyright © 2008 Martin Duquesnoy <xorg62@gmail.com>
  *      All rights reserved.
@@ -45,7 +45,7 @@ init(void)
      if (ttyclock.tty) {
           FILE *ftty = fopen(ttyclock.tty, "r+");
           if (!ftty) {
-               fprintf(stderr, "tty-clock: error: '%s' couldn't be opened: %s.\n",
+               fprintf(stderr, "tty-ncclock: error: '%s' couldn't be opened: %s.\n",
                        ttyclock.tty, strerror(errno));
                exit(EXIT_FAILURE);
           }
@@ -575,7 +575,7 @@ main(int argc, char **argv)
           {
           case 'h':
           default:
-               printf("usage : tty-clock [-iuvsScbtrahDBxn] [-C [0-7]] [-f format] [-d delay] [-a nsdelay] [-T tty] \n"
+               printf("usage : tty-ncclock [-iuvsScbtrahDBxn] [-C [0-7]] [-f format] [-d delay] [-a nsdelay] [-T tty] \n"
                       "    -s            Show seconds                                   \n"
                       "    -S            Screensaver mode                               \n"
                       "    -x            Show box                                       \n"
@@ -588,8 +588,8 @@ main(int argc, char **argv)
                       "    -r            Do rebound the clock                           \n"
                       "    -f format     Set the date format                            \n"
                       "    -n            Don't quit on keypress                         \n"
-                      "    -v            Show tty-clock version                         \n"
-                      "    -i            Show some info about tty-clock                 \n"
+                      "    -v            Show tty-ncclock version                         \n"
+                      "    -i            Show some info about tty-ncclock                 \n"
                       "    -h            Show this page                                 \n"
                       "    -D            Hide date                                      \n"
                       "    -B            Enable blinking colon                          \n"
@@ -599,6 +599,7 @@ main(int argc, char **argv)
                break;
           case 'i':
                puts("TTY-Clock 2 © by Martin Duquesnoy (xorg62@gmail.com), Grey (grey@greytheory.net)");
+               printf("TTY-NCClock Ver.%s\n",TTYNCVER);
                exit(EXIT_SUCCESS);
                break;
           case 'u':
@@ -606,6 +607,7 @@ main(int argc, char **argv)
                break;
           case 'v':
                puts("TTY-Clock 2 © devel version");
+               printf("TTY-NCClock Ver.%s\n",TTYNCVER);
                exit(EXIT_SUCCESS);
                break;
           case 's':
@@ -653,11 +655,11 @@ main(int argc, char **argv)
           case 'T': {
                struct stat sbuf;
                if (stat(optarg, &sbuf) == -1) {
-                    fprintf(stderr, "tty-clock: error: couldn't stat '%s': %s.\n",
+                    fprintf(stderr, "tty-ncclock: error: couldn't stat '%s': %s.\n",
                               optarg, strerror(errno));
                     exit(EXIT_FAILURE);
                } else if (!S_ISCHR(sbuf.st_mode)) {
-                    fprintf(stderr, "tty-clock: error: '%s' doesn't appear to be a character device.\n",
+                    fprintf(stderr, "tty-ncclock: error: '%s' doesn't appear to be a character device.\n",
                               optarg);
                     exit(EXIT_FAILURE);
                } else {

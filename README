@@ -1,4 +1,4 @@
-usage : tty-clock [-iuvsScbtrahDBxn] [-C [0-7]] [-f format] [-d delay] [-a nsdelay] [-T tty]
+usage : tty-ncclock [-iuvsScbtrahDBxn] [-C [0-7]] [-f format] [-d delay] [-a nsdelay] [-T tty]
     -s            Show seconds
     -S            Screensaver mode
     -x            Show box
@@ -11,8 +11,8 @@ usage : tty-clock [-iuvsScbtrahDBxn] [-C [0-7]] [-f format] [-d delay] [-a nsdel
     -r            Do rebound the clock
     -f format     Set the date format
     -n            Don't quit on keypress
-    -v            Show tty-clock version
-    -i            Show some info about tty-clock
+    -v            Show tty-ncclock version
+    -i            Show some info about tty-ncclock
     -h            Show this page
     -D            Hide date
     -B            Enable blinking colon
