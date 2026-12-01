@@ -559,7 +559,7 @@ main(int argc, char **argv)
      ttyclock.option.date = true;
 
      /* Default date format */
-     strncpy(ttyclock.option.format, "%F", sizeof (ttyclock.option.format));
+     strncpy(ttyclock.option.format, "%F", sizeof(ttyclock.option.format)-1);
      /* Default color */
      ttyclock.option.color = COLOR_GREEN; /* COLOR_GREEN = 2 */
      /* Default delay */
@@ -633,7 +633,7 @@ main(int argc, char **argv)
                ttyclock.option.rebound = true;
                break;
           case 'f':
-               strncpy(ttyclock.option.format, optarg, 100);
+               strncpy(ttyclock.option.format, optarg, sizeof(ttyclock.option.format)-1);
                break;
           case 'd':
                if(atol(optarg) >= 0 && atol(optarg) < 100)
