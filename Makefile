@@ -2,34 +2,36 @@
 #Under BSD License
 #See LICENSE for the license detail.
 
-SRC = ttyclock.c ttyclock.h
+HEADER = ttyclock.h
+SOURCE = ttyclock.c
 CC ?= gcc
 BIN ?= tty-ncclock
 PREFIX ?= /usr/local
 INSTALLPATH ?= ${DESTDIR}${PREFIX}/bin
 MANPATH ?= ${DESTDIR}${PREFIX}/share/man/man1
+CFLAGS ?= -Wall -g
 
 ifeq ($(shell sh -c 'which ncurses6-config>/dev/null 2>/dev/null && echo y'), y)
-	CFLAGS += -Wall -g $$(ncurses6-config --cflags)
+	CFLAGS += $$(ncurses6-config --cflags)
 	LDFLAGS += $$(ncurses6-config --libs)
 else ifeq ($(shell sh -c 'which ncursesw6-config>/dev/null 2>/dev/null && echo y'), y)
-	CFLAGS += -Wall -g $$(ncursesw6-config --cflags)
+	CFLAGS += $$(ncursesw6-config --cflags)
 	LDFLAGS += $$(ncursesw6-config --libs)
 else ifeq ($(shell sh -c 'which ncurses5-config>/dev/null 2>/dev/null && echo y'), y)
-	CFLAGS += -Wall -g $$(ncurses5-config --cflags)
+	CFLAGS += $$(ncurses5-config --cflags)
 	LDFLAGS += $$(ncurses5-config --libs)
 else ifeq ($(shell sh -c 'which ncursesw5-config>/dev/null 2>/dev/null && echo y'), y)
-	CFLAGS += -Wall -g $$(ncursesw5-config --cflags)
+	CFLAGS += $$(ncursesw5-config --cflags)
 	LDFLAGS += $$(ncursesw5-config --libs)
 else
-	CFLAGS += -Wall -g $$(pkg-config --cflags ncurses)
+	CFLAGS += $$(pkg-config --cflags ncurses)
 	LDFLAGS += $$(pkg-config --libs ncurses)
 endif
 
-${BIN} : ${SRC}
+${BIN} : ${SOURCE} ${HEADER}
 
-	@echo "building ${SRC}"
-	${CC} ${CFLAGS} ${SRC} -o ${BIN} ${LDFLAGS}
+	@echo "building ${SOURCE}"
+	${CC} ${CFLAGS} ${SOURCE} -o ${BIN} ${LDFLAGS}
 
 install : ${BIN}
 
